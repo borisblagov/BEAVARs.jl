@@ -320,7 +320,7 @@ function init_csv_struct(h,hyp_struct,T,Tf)
     H_ρ         = sparse(Matrix(1.0I, T, T)) - sparse(ρ*diagm(-1=>repeat(1:1,T-1)));
     H_inv       = H_ρ'*(Diagonal([(1.0-ρ^2)/σ_h2; 1.0/σ_h2*ones(T-1,)]))*H_ρ;
     K_h         = similar(H_inv);
-    csv_h_struct = BEAVARs.make_csv_h_struct(h,exp.(-h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),H_ρ,ρ_vec,σ_h2_vec,K_h,expmhf)
+    csv_h_struct = BEAVARs.make_csv_h_struct(h,exp.(-h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),similar(h),H_ρ,ρ_vec,σ_h2_vec,K_h,expmhf,similar(expmhf))
     return csv_h_struct
 end
 
