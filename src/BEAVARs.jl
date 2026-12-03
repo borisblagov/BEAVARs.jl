@@ -138,7 +138,7 @@ See also `makeDataSetup`.
     var_list::Vector{Symbol}                                # Symbol vector with the variable names, will be used for ordering
     var_listHF::Vector{Symbol}                              # Symbol vector with the high-frequency variables
     var_listLF::Vector{Symbol}                              # Symbol vector with the high-frequency variables
-    cs_scVal;                                               # error tolerance for the cross-sectional constraint
+    cs_scVal::T;                                               # error tolerance for the cross-sectional constraint
     endog_flag::Bool    
 end
 
