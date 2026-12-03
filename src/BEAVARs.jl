@@ -27,6 +27,7 @@ abstract type BVARmodelType end         # types for models
 abstract type BVARmodelMFType <: BVARmodelType end # a type cathing all mixed frequency models
 abstract type BVARmodelSFType <: BVARmodelType end # a type cathing all single frequency models
 abstract type CCK2016_absttype <: BVARmodelSFType end          # gabstract type for Carriero Clark and Marcellinio 2016
+abstract type GVARmodel_absttype <: BVARmodelMFType end        # abstract type for global VAR models
 abstract type BVARmodelSetup end        # type for VAR setup parameters
 abstract type BVARmodelHypSetup end     # types for hyperparameters
 abstract type BVARmodelDataSetup end    # types for storing the data unputs to the models
@@ -49,6 +50,7 @@ struct CPZ2023_type <: BVARmodelMFType end
 struct CPZ2023iniw_type <: BVARmodelMFType end
 struct Blagov2025_type <: BVARmodelMFType end
 struct Blagov2027_type <: BVARmodelMFType end
+struct GVARmodel_type <: GVARmodel_absttype end
 
 # Default structure for hyperparameters
 struct hypDefault_struct <: BVARmodelHypSetup end    # empty structure for initialising the hyperparameters
@@ -75,6 +77,8 @@ function selectModel(model_str::String)
         model_type = Blagov2025_type()
     elseif model_str == "Blagov2027"
         model_type = Blagov2027_type()
+    elseif model_str == "GVARmodel"
+        model_type = GVARmodelType_type()
     else
         error("Model not found, make sure the spelling is completely correct, upper and lowercase matters!\n Possible models are: \n    BGR2010 \n    Chan2020minn\n    Chan2020csv\n    Chan2020iniw\n CPZ2023\n")
     end
