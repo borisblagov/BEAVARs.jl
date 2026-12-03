@@ -297,6 +297,7 @@ end
     σ_h2_vec::Array{T,1}        # variance of the errors of the AR(1) process for h, h_t = ρ h_{t-1} + ε_t, ε_t ~ N(0,σ_h2)
     K_h::SparseMatrixCSC{T,Int}
     expmhf::Array{T,1}                  # exp.(-h) for T+p = Tf, used for the presicion based sampler, where we need the initial conditions
+    hf::Array{T,1}                      # hf has the full sample
 end
 
 
