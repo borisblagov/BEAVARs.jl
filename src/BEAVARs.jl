@@ -78,7 +78,7 @@ function selectModel(model_str::String)
     elseif model_str == "Blagov2027"
         model_type = Blagov2027_type()
     elseif model_str == "GVARmodel"
-        model_type = GVARmodelType_type()
+        model_type = GVARmodel_type()
     else
         error("Model not found, make sure the spelling is completely correct, upper and lowercase matters!\n Possible models are: \n    BGR2010 \n    Chan2020minn\n    Chan2020csv\n    Chan2020iniw\n CPZ2023\n")
     end
@@ -290,30 +290,10 @@ end
 
 
 function selectConstLoc(model_str::String)
-    if model_str == "Chan2020csv"
-        const_loc = 1
-    elseif model_str == "Chan2020minn"
-        const_loc = 1
-    elseif model_str == "Chan2020iniw"
-        const_loc = 1
-    elseif model_str == "BGR2010"
+    if model_str == "BGR2010"
         const_loc = 0
-    elseif model_str == "CPZ2023"
-        const_loc = 1
-    elseif model_str == "CPZ2023dev"
-        const_loc = 1
-    elseif model_str == "CCK2016csv"
-        const_loc = 1
-    elseif model_str == "CCK2016iniw"
-        const_loc = 1
-    elseif model_str == "Blagov2025"
-        const_loc = 1
-    elseif model_str == "Blagov2027"
-        const_loc = 1
-    elseif model_str == "CPZ2023iniw"
-        const_loc = 1
     else
-        error("Constant location (right or left of X) is not defined for this model.\n Either define it in selectConstLoc function or report the bug")
+        const_loc = 1
     end
     return const_loc
 end
